@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Music Library</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+  </head>
+  <body>
+    <h1>Artist</h1>
+        <div>
+            Title: <span>{{artist.name}}</span><br/>
+            Genre: {{artist.genre}} 
+        </div> <br/>
+            {% if albums and albums|length > 0 %}
+        {% for album in albums %}
+        <div>
+            <a href="/albums/{{album.id}}">
+            Title: <span>{{album.title}}</span><br/>
+            Release Year: {{album.release_year}} 
+            </a>
+        </div> <br/>
+        {% endfor %}
+    {% else %}
+        <p>This artist has no albums yet.</p>
+    {% endif %}
+        <a href="/artists">Back to all artists</a>
+        <a href="/albums">Back to all albums</a>
+  </body>
+</html>
